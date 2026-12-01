@@ -4,40 +4,102 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
     <title>Data Pasien HIMS</title>
 </head>
 
-<body>
-    <h1>Data Pasien</h1>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    <table border="1" cellpadding="10">
-        <thead>
-            <tr>
-                <th>No</th>
-                <th>No. Rekam Medis</th>
-                <th>Nama Pasien</th>
-                <th>Tanggal Lahir</th>
-                <th>Gender</th>
-                <th>Alamat</th>
-                <th>No. Telepon</th>
-            </tr>
-        </thead>
+<body class="bg-light">
 
-        <tbody>
-            <?php $no = 1; ?>
+    <div class="container-fluid p-4">
 
-            <?php foreach ($patients as $patient): ?>
-                <tr>
-                    <td><?= $no++ ?></td>
-                    <td><?= esc($patient['medical_record_number']) ?></td>
-                    <td><?= esc($patient['patient_name']) ?></td>
-                    <td><?= esc($patient['birth_date']) ?></td>
-                    <td><?= esc($patient['gender']) ?></td>
-                    <td><?= esc($patient['address']) ?></td>
-                    <td><?= esc($patient['phone_number']) ?></td>
-                </tr>
-            <?php endforeach; ?>
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="fw-bold mb-1">Data Pasien</h2>
+                <p class="text-secondary mb-0">
+                    Tata Kelola Informasi dan Data Pasien Rumah Sakit
+                </p>
+            </div>
 
-        </tbody>
-    </table>
+            <button class="btn btn-primary">
+                + Tambah Pasien
+            </button>
+        </div>
+
+        <!-- Tabel Pasien -->
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-3">
+                <h5 class="mb-0 fw-semibold">Daftar Pasien</h5>
+            </div>
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>No</th>
+                                <th>No. Rekam Medis</th>
+                                <th>Nama Pasien</th>
+                                <th>Tanggal Lahir</th>
+                                <th>Gender</th>
+                                <th>Alamat</th>
+                                <th>No. Telepon</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <?php $no = 1 ?>
+
+                            <?php foreach ($patients as $patient): ?>
+                                <tr>
+                                    <td><?= $no++ ?></td>
+
+                                    <td>
+                                        <span class="badge text-bg-primary">
+                                            <?= esc($patient['medical_record_number']) ?>
+                                        </span>
+                                    </td>
+
+                                    <td class="fw-semibold">
+                                        <?= esc($patient['patient_name']) ?>
+                                    </td>
+
+                                    <td>
+                                        <?= esc($patient['birth_date']) ?>
+                                    </td>
+
+                                    <td>
+                                        <?= esc($patient['gender']) ?>
+                                    </td>
+
+                                    <td>
+                                        <?= esc($patient['address']) ?>
+                                    </td>
+
+                                    <td>
+                                        <?= esc($patient['phone_number']) ?>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+
+                            <?php if (empty($patients)): ?>
+                                <tr>
+                                    <td colspan="7" class="text-center text-secondary py-4">
+                                        Belum ada data pasien.
+                                    </td>
+                                </tr>
+                            <?php endif; ?>
+
+                        </tbody>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
 </body>
