@@ -27,9 +27,9 @@
                     </p>
                 </div>
 
-                <button class="btn btn-primary">
+                <a href="<?= base_url('patients/create') ?>" class="btn btn-primary">
                     + Tambah Pasien
-                </button>
+                </a>
             </div>
 
             <!-- Tabel Pasien -->
