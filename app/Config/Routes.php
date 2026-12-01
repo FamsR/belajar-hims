@@ -5,3 +5,5 @@ use CodeIgniter\Router\RouteCollection;
 /** @var RouteCollection $routes */
 $routes->get('/', 'Home::index');
 $routes->get('/patients', 'Patients::index');
+$routes->get('/patients/create', 'Patients::create');
+$routes->post('/patients/store', 'Patients::store');
