@@ -4,7 +4,7 @@ namespace App\Controllers;
 
 use App\Models\PatientModel;
 
-class PatientController extends BaseController
+class Patients extends BaseController
 {
     public function index()
     {
