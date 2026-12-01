@@ -12,4 +12,25 @@ class Patients extends BaseController
         $data['patients'] = $patientModel->findAll();
         return view('patients/index', $data);
     }
+
+    public function create()
+    {
+        return view('patients/create');
+    }
+
+    public function store()
+    {
+        $patientModel = new PatientModel();
+
+        $patientModel->insert([
+            'medical_record_number' => $this->request->getPost('medical_record_number'),
+            'patient_name' => $this->request->getPost('patient_name'),
+            'birth_date' => $this->request->getPost('birth_date'),
+            'gender' => $this->request->getPost('gender'),
+            'address' => $this->request->getPost('address'),
+            'phone_number' => $this->request->getPost('phone_number'),
+        ]);
+
+        return redirect()->to('/patients');
+    }
 }
