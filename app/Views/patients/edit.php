@@ -11,11 +11,11 @@
 
 <body class="bg-light d-flex flex-column min-vh-100">
 
-    <?= this->include("layouts/header") ?>
+    <?= $this->include("layouts/header") ?>
 
     <div class="d-flex flex-grow-1">
 
-        <?= this->include("layouts/sidebar") ?>
+        <?= $this->include("layouts/sidebar") ?>
 
         <main class="flex-grow-1 p-4">
 
