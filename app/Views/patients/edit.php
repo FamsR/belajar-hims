@@ -30,8 +30,11 @@
 
                         <div class="mb-3">
                             <label class="form-label">Nomor Rekam Medis</label>
-                            <input type="text" name="medical_record_number" class="form-control"
-                                value="<?= esc($patient["medical_record_number"]) ?>" required>
+                            <input type="text" class="form-control" value="<?= esc($patient['medical_record_number']) ?>"
+                                readonly>
+                            <small class="text-muted">
+                                Nomor Rekam Medis Tidak Dapat Diubah
+                            </small>
                         </div>
 
                         <div class="mb-3">

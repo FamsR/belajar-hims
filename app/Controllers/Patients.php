@@ -48,7 +48,6 @@ class Patients extends BaseController
         $patientModel = new PatientModel();
 
         $patientModel->update($id, [
-            'medical_record_number' => $this->request->getPost('medical_record_number'),
             'patient_name' => $this->request->getPost('patient_name'),
             'birth_date' => $this->request->getPost('birth_date'),
             'gender' => $this->request->getPost('gender'),
