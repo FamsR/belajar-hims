@@ -52,6 +52,7 @@
                                     <th>Gender</th>
                                     <th>Alamat</th>
                                     <th>No. Telepon</th>
+                                    <th>Aksi</th>
                                 </tr>
                             </thead>
 
@@ -86,6 +87,13 @@
 
                                         <td>
                                             <?= esc($patient['phone_number']) ?>
+                                        </td>
+
+                                        <td>
+                                            <a href="<?= base_url('patients/edit/' . $patient['patient_id']) ?>"
+                                                class="btn btn-warning btn-sm">
+                                                Edit
+                                            </a>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>
