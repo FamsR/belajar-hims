@@ -33,4 +33,13 @@ class Patients extends BaseController
 
         return redirect()->to('/patients');
     }
+
+    public function edit($id)
+    {
+        $patientModel = new PatientModel();
+
+        $data['patient'] = $patientModel->find($id);
+
+        return view('patients/edit', $data);
+    }
 }

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HMS Sovereign — Interactive 3D Historical Sailing Ship</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.min.js",
+        "three/addons/": "./vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="viewport"></canvas>
+
+  <div id="loading-splash">
+    <div class="splash-card">
+      <div class="compass-ring"></div>
+      <p>Rigging sails &amp; charting ocean swells…</p>
+    </div>
+  </div>
+
+  <!-- Top-left Vessel Badge & Live Telemetry -->
+  <header class="hud-header">
+    <div class="vessel-badge">
+      <div class="badge-title-row">
+        <span class="badge-crest">⚓</span>
+        <div>
+          <h1>HMS Sovereign</h1>
+          <p class="subtitle">18th-Century Three-Masted Frigate</p>
+        </div>
+      </div>
+      <div class="telemetry-strip">
+        <div class="tel-item"><span>SPD</span><strong id="tel-speed">0.0 kt</strong></div>
+        <div class="tel-item"><span>HDG</span><strong id="tel-heading">0°</strong></div>
+        <div class="tel-item"><span>PITCH</span><strong id="tel-pitch">+0.0°</strong></div>
+        <div class="tel-item"><span>ROLL</span><strong id="tel-roll">+0.0°</strong></div>
+        <div class="tel-item"><span>FPS</span><strong id="tel-fps">60</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Right-side Real-time Camera & Environment Control Panel -->
+  <aside id="control-panel" class="control-panel">
+    <div class="panel-header">
+      <span class="panel-title">Helm &amp; Environment</span>
+      <div class="panel-actions">
+        <button id="btn-pause" class="mini-btn" type="button" title="Pause / Resume (Space)">Pause</button>
+        <button id="btn-collapse" class="mini-btn" type="button" title="Toggle Panel">Hide Controls</button>
+      </div>
+    </div>
+
+    <div class="panel-body">
+      <!-- Lighting & Atmosphere -->
+      <section class="ctrl-section">
+        <h2>Dynamic Lighting &amp; Sky</h2>
+        <div class="pill-group">
+          <button type="button" class="pill-btn" data-time="dawn">Dawn</button>
+          <button type="button" class="pill-btn" data-time="noon">Noon</button>
+          <button type="button" class="pill-btn active" data-time="golden">Golden</button>
+          <button type="button" class="pill-btn" data-time="dusk">Dusk</button>
+          <button type="button" class="pill-btn" data-time="night">Night</button>
+        </div>
+
+        <label class="slider-row">
+          <div class="slider-label"><span>Time of Day</span><output id="time-of-day-val">17:12</output></div>
+          <input id="time-of-day" type="range" min="0" max="24" step="0.05" />
+        </label>
+
+        <label class="slider-row">
+          <div class="slider-label"><span>Sun Azimuth</span><output id="sun-azimuth-val">240°</output></div>
+          <input id="sun-azimuth" type="range" min="0" max="360" step="1" />
+        </label>
+
+        <label class="slider-row">
+          <div class="slider-label"><span>Cloud Cover</span><output id="cloud-cover-val">44%</output></div>
+          <input id="cloud-cover" type="range" min="0" max="1" step="0.01" />
+        </label>
+
+        <label class="slider-row">
+          <div class="slider-label"><span>Atmospheric Haze</span><output id="fog-density-val">1.10</output></div>
+          <input id="fog-density" type="range" min="0.0002" max="0.004" step="0.0001" />
+        </label>
+      </section>
+
+      <!-- Ocean & Weather -->
+      <section class="ctrl-section">
+        <h2>Ocean Waves &amp; Wind</h2>
+        <div class="pill-group">
+          <button type="button" class="pill-btn" data-sea="calm">Calm</button>
+          <button type="button" class="pill-btn active" data-sea="moderate">Moderate</button>
+          <button type="button" class="pill-btn" data-sea="rough">Rough</button>
+          <button type="button" class="pill-btn" data-sea="storm">Storm</button>
+        </div>
+
+        <label class="slider-row">
+          <div class="slider-label"><span>Wave Height</span><output id="wave-height-val">1.45 m</output></div>
+          <input id="wave-height" type="range" min="0.1" max="4.5" step="0.05" />
+        </label>
+
+        <label class="slider-row">
+          <div class="slider-label"><span>Wave Chop (Steepness)</span><output id="wave-chop-val">0.72</output></div>
+          <input id="wave-chop" type="range" min="0.0" max="1.6" step="0.02" />
+        </label>
+
+        <label class="slider-row">
+          <div class="slider-label"><span>Wind Speed</span><output id="wind-speed-val">12.5 m/s</output></div>
+          <input id="wind-speed" type="range" min="0" max="30" step="0.5" />
+        </label>
+
+        <label class="slider-row">
+          <div class="slider-label"><span>Wind Direction</span><output id="wind-dir-val">35°</output></div>
+          <input id="wind-dir" type="range" min="0" max="360" step="1" />
+        </label>
+      </section>
+
+      <!-- Ship Rig & Helm -->
+      <section class="ctrl-section">
+        <h2>Sails &amp; Helm</h2>
+        <label class="slider-row">
+          <div class="slider-label"><span>Sail Trim (Furl → Full)</span><output id="sail-trim-val">92%</output></div>
+          <input id="sail-trim" type="range" min="0" max="1" step="0.01" />
+        </label>
+
+        <label class="slider-row">
+          <div class="slider-label"><span>Rudder Helm</span><output id="rudder-angle-val">0°</output></div>
+          <input id="rudder-angle" type="range" min="-1" max="1" step="0.02" />
+        </label>
+
+        <label class="slider-row">
+          <div class="slider-label"><span>Camera FOV</span><output id="camera-fov-val">48°</output></div>
+          <input id="camera-fov" type="range" min="28" max="80" step="1" />
+        </label>
+
+        <div class="toggle-grid">
+          <label class="toggle-row">
+            <input id="toggle-mask" type="checkbox" checked />
+            <span>Water-Hull Separation Mask</span>
+          </label>
+          <label class="toggle-row">
+            <input id="toggle-inspect" type="checkbox" />
+            <span>Highlight Waterline Cut</span>
+          </label>
+          <label class="toggle-row">
+            <input id="toggle-buoyancy" type="checkbox" checked />
+            <span>Hull Buoyancy Physics</span>
+          </label>
+          <label class="toggle-row">
+            <input id="toggle-autosail" type="checkbox" checked />
+            <span>Forward Sail Propulsion</span>
+          </label>
+          <label class="toggle-row">
+            <input id="toggle-autoorbit" type="checkbox" />
+            <span>Auto-Orbit Camera</span>
+          </label>
+        </div>
+      </section>
+
+      <div class="shortcut-hint">
+        <span>Keys: <b>1–7</b> Views · <b>W/S</b> Sails · <b>A/D</b> Helm · <b>Space</b> Pause · <b>H</b> Hide HUD</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Bottom Camera Preset Bar -->
+  <nav class="camera-bar" aria-label="Camera Presets">
+    <button type="button" class="cam-btn active" data-cam="orbit"><span>1</span> Free Orbit</button>
+    <button type="button" class="cam-btn" data-cam="chase"><span>2</span> Quarter Chase</button>
+    <button type="button" class="cam-btn" data-cam="bow"><span>3</span> Bow Watch</button>
+    <button type="button" class="cam-btn" data-cam="deck"><span>4</span> Helm POV</button>
+    <button type="button" class="cam-btn" data-cam="crowsnest"><span>5</span> Crow's Nest</button>
+    <button type="button" class="cam-btn" data-cam="broadside"><span>6</span> Broadside</button>
+    <button type="button" class="cam-btn" data-cam="waterline"><span>7</span> Waterline</button>
+  </nav>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
