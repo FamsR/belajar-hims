@@ -94,13 +94,6 @@
                                                 class="btn btn-warning btn-sm">
                                                 Edit
                                             </a>
-                                        </td>
-
-                                        <td>
-                                            <a href="<?= base_url('patients/edit/' . $patient['patient_id']) ?>"
-                                                class="btn btn-warning btn-sm">
-                                                Edit
-                                            </a>
 
                                             <form action="<?= base_url('patients/delete/' . $patient['patient_id']) ?>"
                                                 method="post" class="d-inline">
