@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\PatientModel;
+use App\Models\VisitModel;
 
 class Patients extends BaseController
 {
@@ -61,7 +62,20 @@ class Patients extends BaseController
     public function delete($id)
     {
         $patientModel = new PatientModel();
+        $visitModel = new VisitModel();
+
+        $visits = $visitModel
+            ->where('patient_id', $id)
+            ->countAllResults();
+
+        if ($visits > 0) {
+            return redirect()->to('/patients')
+                ->with('error', 'Pasien tidak dapat dihapus karena memiliki riwayat kunjungan.');
+        }
+
         $patientModel->delete($id);
-        return redirect()->to('/patients');
+
+        return redirect()->to('/patients')
+            ->with('success', 'Data pasien berhasil dihapus');
     }
 }
