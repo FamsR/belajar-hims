@@ -58,4 +58,10 @@ class Patients extends BaseController
         return redirect()->to('/patients');
     }
 
+    public function delete($id)
+    {
+        $patientModel = new PatientModel();
+        $patientModel->delete($id);
+        return redirect()->to('/patients');
+    }
 }
