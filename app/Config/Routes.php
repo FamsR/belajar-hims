@@ -13,3 +13,5 @@ $routes->post('/patients/delete/(:num)', 'Patients::delete/$1');
 
 $routes->get('/register', 'Auth::register');
 $routes->post('/register', 'Auth::storeRegister');
+$routes->get('/login', 'Auth::login');
+$routes->post('/login', 'Auth::processLogin');
