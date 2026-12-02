@@ -42,4 +42,21 @@ class Patients extends BaseController
 
         return view('patients/edit', $data);
     }
+
+    public function update($id)
+    {
+        $patientModel = new PatientModel();
+
+        $patientModel->update($id, [
+            'medical_record_number' => $this->request->getPost('medical_record_number'),
+            'patient_name' => $this->request->getPost('patient_name'),
+            'birth_date' => $this->request->getPost('birth_date'),
+            'gender' => $this->request->getPost('gender'),
+            'address' => $this->request->getPost('address'),
+            'phone_number' => $this->request->getPost('phone_number'),
+        ]);
+
+        return redirect()->to('/patients');
+    }
+
 }
