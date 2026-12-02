@@ -7,3 +7,4 @@ $routes->get('/', 'Home::index');
 $routes->get('/patients', 'Patients::index');
 $routes->get('/patients/create', 'Patients::create');
 $routes->post('/patients/store', 'Patients::store');
+$routes->get('/patients/edit/(:num)', 'Patients::edit/$1');
