@@ -3,13 +3,14 @@
 use CodeIgniter\Router\RouteCollection;
 
 /** @var RouteCollection $routes */
-//$routes->get('/', 'Home::index');
-$routes->get('/patients', 'Patients::index');
-$routes->get('/patients/create', 'Patients::create');
-$routes->post('/patients/store', 'Patients::store');
-$routes->get('/patients/edit/(:num)', 'Patients::edit/$1');
-$routes->post('/patients/update/(:num)', 'Patients::update/$1');
-$routes->post('/patients/delete/(:num)', 'Patients::delete/$1');
+$routes->group('patients', ['filter' => 'auth'], static function ($routes) {
+    $routes->get('', 'Patients::index');
+    $routes->get('create', 'Patients::create');
+    $routes->post('store', 'Patients::store');
+    $routes->get('edit/(:num)', 'Patients::edit/$1');
+    $routes->post('update/(:num)', 'Patients::update/$1');
+    $routes->post('delete/(:num)', 'Patients::delete/$1');
+});
 
 $routes->get('/register', 'Auth::register');
 $routes->post('/register', 'Auth::storeRegister');
