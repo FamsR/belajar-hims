@@ -15,3 +15,4 @@ $routes->get('/register', 'Auth::register');
 $routes->post('/register', 'Auth::storeRegister');
 $routes->get('/login', 'Auth::login');
 $routes->post('/login', 'Auth::processLogin');
+$routes->post('/logout', 'Auth::logout');

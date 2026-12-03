@@ -58,5 +58,12 @@ class Auth extends BaseController
 
         return redirect()->to('/patients');
     }
+
+    public function logout()
+    {
+        session()->destroy();
+
+        return redirect()->to('/login');
+    }
 }
 ?>
