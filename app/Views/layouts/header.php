@@ -3,7 +3,17 @@
         HIMS - Hospital Management Information System
     </a>
 
-    <span class="text-white">
-        Administrator
-    </span>
+    <div class="d-flex align-items-center gap-3">
+        <span class="text-white">
+            <?= esc(session()->get('username')) ?>
+        </span>
+
+        <form action="<?= base_url('logout') ?>" method="post">
+            <?= csrf_field() ?>
+
+            <button type="submit" class="btn btn-outline-light btn-sm">
+                Logout
+            </button>
+        </form>
+    </div>
 </nav>
